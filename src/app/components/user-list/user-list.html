@@ -1,0 +1,116 @@
+<div class="min-h-screen bg-gray-950 text-white p-8">
+  <div class="max-w-6xl mx-auto">
+    <!-- Toast -->
+    <div
+      *ngIf="toast"
+      [class]="
+        toast.type === 'success'
+          ? 'bg-green-900 border-green-700 text-green-300'
+          : 'bg-red-900 border-red-700 text-red-300'
+      "
+      class="fixed top-6 right-6 z-50 px-5 py-3 rounded-xl border text-sm font-medium shadow-lg transition-all"
+    >
+      {{ toast.message }}
+    </div>
+
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-semibold tracking-tight">User Management</h1>
+        <p class="text-gray-400 mt-1">{{ total }} users in the system</p>
+      </div>
+      <button
+        (click)="openCreate()"
+        class="bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
+      >
+        + New User
+      </button>
+    </div>
+
+    <app-user-form
+      *ngIf="showForm"
+      [user]="editingUser"
+      (saved)="onFormSaved($event)"
+      (cancelled)="onFormCancelled()"
+    />
+
+    <div class="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
+      <table class="w-full">
+        <thead>
+          <tr class="border-b border-gray-800">
+            <th class="text-left px-6 py-4 text-xs uppercase tracking-wider text-gray-400">User</th>
+            <th class="text-left px-6 py-4 text-xs uppercase tracking-wider text-gray-400">Role</th>
+            <th class="text-left px-6 py-4 text-xs uppercase tracking-wider text-gray-400">
+              Status
+            </th>
+            <th class="text-left px-6 py-4 text-xs uppercase tracking-wider text-gray-400">
+              Created
+            </th>
+            <th class="text-left px-6 py-4 text-xs uppercase tracking-wider text-gray-400">
+              Actions
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let user of users"
+            class="border-b border-gray-800 hover:bg-gray-800 transition-colors"
+          >
+            <td class="px-6 py-4">
+              <div class="font-medium">{{ user.firstName }} {{ user.lastName }}</div>
+              <div class="text-sm text-gray-400">{{ user.email }}</div>
+            </td>
+            <td class="px-6 py-4">
+              <span class="bg-indigo-900 text-indigo-300 px-3 py-1 rounded-full text-xs">{{
+                user.role || '—'
+              }}</span>
+            </td>
+            <td class="px-6 py-4">
+              <span
+                [class]="user.isActive ? 'bg-green-900 text-green-300' : 'bg-red-900 text-red-300'"
+                class="px-3 py-1 rounded-full text-xs"
+              >
+                {{ user.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-400">
+              {{ user.createdAt | date: 'mediumDate' }}
+            </td>
+            <td class="px-6 py-4">
+              <div class="flex gap-2">
+                <button
+                  (click)="openEdit(user)"
+                  class="text-sm px-3 py-1 border border-gray-600 rounded-lg hover:border-indigo-500 hover:text-indigo-400 transition-colors"
+                >
+                  Edit
+                </button>
+                <button
+                  (click)="deleteUser(user.id, user.firstName + ' ' + user.lastName)"
+                  class="text-sm px-3 py-1 border border-gray-600 rounded-lg hover:border-red-500 hover:text-red-400 transition-colors"
+                >
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="users.length === 0">
+            <td colspan="5" class="px-6 py-12 text-center text-gray-500">No users found</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="flex items-center justify-between px-6 py-4 border-t border-gray-800">
+        <span class="text-sm text-gray-400">Page {{ page }} of {{ totalPages }}</span>
+        <div class="flex gap-2">
+          <button
+            *ngFor="let p of [].constructor(totalPages); let i = index"
+            (click)="goToPage(i + 1)"
+            [class.bg-indigo-600]="page === i + 1"
+            class="w-8 h-8 rounded-lg text-sm hover:bg-gray-700 transition-colors"
+          >
+            {{ i + 1 }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

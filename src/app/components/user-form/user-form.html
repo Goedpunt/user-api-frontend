@@ -1,0 +1,78 @@
+<div class="bg-gray-900 border border-gray-700 rounded-xl p-6 mb-6">
+  <h2 class="text-lg font-medium mb-4">{{ user ? 'Edit User' : 'Create User' }}</h2>
+  <div class="grid grid-cols-2 gap-4 mb-4">
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">First Name</label>
+      <input
+        [(ngModel)]="form.firstName"
+        placeholder="John"
+        [class.border-red-500]="errors['firstName']"
+        class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-indigo-500"
+      />
+      <p *ngIf="errors['firstName']" class="text-red-400 text-xs mt-1">{{ errors['firstName'] }}</p>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">Last Name</label>
+      <input
+        [(ngModel)]="form.lastName"
+        placeholder="Doe"
+        [class.border-red-500]="errors['lastName']"
+        class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-indigo-500"
+      />
+      <p *ngIf="errors['lastName']" class="text-red-400 text-xs mt-1">{{ errors['lastName'] }}</p>
+    </div>
+
+    <div class="col-span-2">
+      <label class="block text-sm text-gray-400 mb-1">Email</label>
+      <input
+        [(ngModel)]="form.email"
+        placeholder="john@example.com"
+        type="email"
+        [class.border-red-500]="errors['email']"
+        class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-indigo-500"
+      />
+      <p *ngIf="errors['email']" class="text-red-400 text-xs mt-1">{{ errors['email'] }}</p>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">Role</label>
+      <select
+        [(ngModel)]="form.role"
+        [class.border-red-500]="errors['role']"
+        class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-indigo-500"
+      >
+        <option value="">Select role</option>
+        <option value="admin">Admin</option>
+        <option value="editor">Editor</option>
+        <option value="viewer">Viewer</option>
+      </select>
+      <p *ngIf="errors['role']" class="text-red-400 text-xs mt-1">{{ errors['role'] }}</p>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">Status</label>
+      <select
+        [(ngModel)]="form.isActive"
+        class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-indigo-500"
+      >
+        <option [ngValue]="true">Active</option>
+        <option [ngValue]="false">Inactive</option>
+      </select>
+    </div>
+  </div>
+  <div class="flex justify-end gap-3">
+    <button
+      (click)="cancel()"
+      class="px-4 py-2 text-sm border border-gray-600 rounded-lg hover:border-gray-400 transition-colors"
+    >
+      Cancel
+    </button>
+    <button
+      (click)="save()"
+      class="px-4 py-2 text-sm bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors"
+    >
+      {{ user ? 'Update' : 'Create' }}
+    </button>
+  </div>
+</div>
